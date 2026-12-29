@@ -1,0 +1,32 @@
+// Les papiers du bureau : factures, relances, devis, courrier, tickets, chemises, pense-bêtes. Tout est inventé.
+import {createCanvas} from '../film2/node.mjs';import fs from 'fs';
+const H=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+const N='FrauncesN',I='FrauncesI',S='InstrumentS',B='InstrumentB',BLEU='#2349FF',ENC='#16181f',GR='#7b808c',RG='#d8351f';
+const out=[],W=560,Hh=792,NOMS=['Martin & Fils','Garage Leroy','Atelier Dupuis','SARL Bernard','Menuiserie Petit','Hôtel du Parc','Boulangerie Morel','Transports Girard'],LIG=['Main-d’œuvre','Fournitures','Déplacement','Pose et réglage','Location','Entretien annuel','Livraison','Forfait études','Pièces détachées'];
+function page(w,h,f,papier='#fbf9f3'){const c=createCanvas(w,h),g=c.getContext('2d');g.fillStyle=papier;g.fillRect(0,0,w,h);const T=(s,x,y,z,fo=S,col=ENC,al='left')=>{g.font=`${z}px ${fo}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(s,x,y)};f(g,T,w,h);const d=g.getImageData(0,0,w,h).data;out.push({w,h,d});return c}
+const eur=n=>n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' €';
+function tableau(g,T,s,y0,n){g.fillStyle='#eceae2';g.fillRect(44,y0,W-88,34);T('Désignation',56,y0+24,17,B);T('Qté',330,y0+24,17,B);T('Total HT',W-56,y0+24,17,B,ENC,'right');let tot=0;for(let i=0;i<n;i++){const y=y0+34+(i+1)*36,q=1+(H(s*7+i)*8|0),v=q*(30+H(s*3+i*5)*240);tot+=v;T(LIG[(H(s+i*3)*9)|0],56,y,18);T(String(q),340,y,18);T(eur(v),W-56,y,18,S,ENC,'right');g.fillStyle='#d9d6cc';g.fillRect(44,y+11,W-88,1.5)}const y=y0+34+(n+1)*36+22;T('Total TTC',300,y,20,B);T(eur(tot*1.2),W-56,y,22,B,ENC,'right');return y}
+function tete(g,T,s,titre,num,col){g.fillStyle=col;g.fillRect(44,44,52,52);T(NOMS[s%8][0],70,84,38,N,'#fff','center');T(NOMS[s%8],110,68,21,B);T(`${3+(H(s)*90|0)} rue des Lilas`,110,92,16,S,GR);T(titre,44,186,titre.length>12?46:62,N,ENC);T(num,44,218,19,S,GR);T(`le ${1+(H(s*9)*27|0)}/12`,W-44,218,19,S,GR,'right')}
+const tampon=(g,T,x,y,s,a,z=56,c=RG)=>{g.save();g.translate(x,y);g.rotate(a);g.globalAlpha=.86;g.font=`${z}px ${B}`;const w=g.measureText(s).width;g.strokeStyle=c;g.lineWidth=6;g.strokeRect(-w/2-18,-z*.86,w+36,z*1.24);T(s,0,0,z,B,c,'center');g.restore()};
+const main_=(g,T,s,x,y,z=40,a=-.05,c='#2a3ea8')=>{g.save();g.translate(x,y);g.rotate(a);T(s,0,0,z,I,c);g.restore()};
+const COL=['#2349FF','#1d6b5c','#a8431f','#3a3f4d','#7a2f6b','#1f5fa8'];
+// 0-5 factures
+for(let s=0;s<6;s++)page(W,Hh,(g,T)=>{tete(g,T,s,'Facture',`N° 2026-${1200+s*37}`,COL[s]);const y=tableau(g,T,s+2,262,4+(s%3)*2);if(s%3===0)tampon(g,T,330,y+88,'À SAISIR',-.13);if(s%3===1)tampon(g,T,300,y+96,'IMPAYÉE',-.10,60);if(s%3===2)main_(g,T,'saisir avant lundi !',90,y+90)});
+// 6-9 relances
+for(let s=0;s<4;s++)page(W,Hh,(g,T)=>{g.fillStyle=RG;g.fillRect(0,0,W,s%2?16:120);if(s%2===0){T('RELANCE',44,84,66,B,'#fff')}else T(['','Dernière relance','','2e relance'][s],44,150,54,N,RG);T(`Relance n° ${[14,3,8,2][s]}`,44,s%2?190:176,26,B);T(NOMS[s+1],W-44,s%2?190:176,20,S,GR,'right');for(let i=0;i<9;i++){const y=240+i*38,l=[1,.94,.98,.6,1,.9,.97,.86,.4][i];g.fillStyle='#b9bcc6';g.fillRect(44,y,(W-88)*l,11)}T('Montant dû',44,640,22,S,GR);T(eur(1240*(s+1)),44,690,48,N);if(s!==1)tampon(g,T,400,700,'URGENT',-.16,46)});
+// 10-13 devis
+for(let s=0;s<4;s++)page(W,Hh,(g,T)=>{tete(g,T,s+3,'Devis',`N° D-${310+s*7}`,COL[(s+2)%6]);const y=tableau(g,T,s+20,262,s%2?6:5);main_(g,T,['à chiffrer','refaire le total','+ 3 % ?','version 4'][s],70,y+84,46);g.strokeStyle='#2a3ea8';g.lineWidth=5;g.beginPath();g.ellipse(W-120,y-8,100,34,-.06,0,7);g.stroke()});
+// 14-15 : feuilles de texte
+for(let s=0;s<2;s++)page(W,Hh,(g,T)=>{T(s?'Compte rendu':'Notes de frais',44,110,50,N);for(let i=0;i<15;i++){g.fillStyle=i%5===4?'#fbf9f3':'#c3c6cf';g.fillRect(44,160+i*37,(W-88)*(.6+.4*H(i*3+s)),10)}});
+// 16 : dos blanc
+page(W,Hh,()=>{});
+// 17-19 enveloppes (22 x 11)
+for(let s=0;s<3;s++)page(640,320,(g,T,w,h)=>{g.strokeStyle='#d8d4c8';g.lineWidth=3;if(s===2){g.beginPath();g.moveTo(0,0);g.lineTo(w/2,h*.62);g.lineTo(w,0);g.stroke();g.fillStyle='rgba(0,0,0,.05)';g.fill();return}g.fillStyle=s?BLEU:RG;g.fillRect(w-104,28,72,84);T(s?'1,39':'R1',w-68,82,26,B,'#fff','center');T(NOMS[s+4],250,170,24,B);T(`${8+s} avenue de la Gare`,250,202,21,S,GR);T('95000 Cergy',250,232,21,S,GR);g.fillStyle='rgba(120,190,235,.0)';if(s===0){g.strokeStyle='#9aa0ad';g.lineWidth=2;for(let i=0;i<5;i++){g.beginPath();g.moveTo(330,40+i*13);g.lineTo(500,40+i*13);g.stroke()}}},s===1?'#f1ead8':'#fbf9f3');
+// 20-21 tickets (8 x 20)
+for(let s=0;s<2;s++)page(240,600,(g,T,w,h)=>{T(s?'PARKING':'CAFÉ DU PORT',w/2,54,26,B,ENC,'center');for(let i=0;i<9;i++){T(['1 café','1 menu','2 eau','1 plat','Péage','Ticket','Gazole','Hôtel','Divers'][i],20,110+i*38,20);T((3+H(i+s*9)*30).toFixed(2).replace('.',','),w-20,110+i*38,20,S,ENC,'right')}T('TOTAL',20,500,28,B);T((20+H(s)*90).toFixed(2).replace('.',','),w-20,500,28,B,ENC,'right')},'#fdfdfb');
+// 22-24 chemises cartonnées
+[['#d9b98a','Factures 2025'],['#5f7fd6','Clients'],['#cf8f6b','À classer']].forEach(([c,t],s)=>page(W,720,(g,T,w,h)=>{g.fillStyle='rgba(0,0,0,.06)';g.fillRect(0,0,14,h);g.fillStyle='#fbf9f3';g.fillRect(90,90,w-180,110);T(t,w/2,162,46,I,'#2a3ea8','center')},c));
+// 25-28 pense-bêtes
+[['#ffe26a','Rappeler','Martin !'],['#ffd84a','TVA','avant le 24'],['#ffb3a0','La paie','!!!'],['#bcd2ff','Urssaf','URGENT']].forEach(([c,a,b],s)=>page(320,320,(g,T,w,h)=>{const d=g.createLinearGradient(0,0,0,h);d.addColorStop(0,'rgba(0,0,0,.10)');d.addColorStop(.2,'rgba(0,0,0,0)');g.fillStyle=d;g.fillRect(0,0,w,h);T(a,w/2,150,58,I,'#23306b','center');T(b,w/2,218,58,I,'#23306b','center')},c));
+const ent=Buffer.alloc(4+out.length*12);ent.writeInt32LE(out.length,0);let off=0;const blocs=[];out.forEach((p,i)=>{ent.writeInt32LE(p.w,4+i*12);ent.writeInt32LE(p.h,8+i*12);ent.writeInt32LE(off,12+i*12);const b=Buffer.alloc(p.w*p.h*3);for(let j=0;j<p.w*p.h;j++){b[j*3]=p.d[j*4];b[j*3+1]=p.d[j*4+1];b[j*3+2]=p.d[j*4+2]}blocs.push(b);off+=b.length});fs.writeFileSync('pages.bin',Buffer.concat([ent,...blocs]));
+const cols=10,pl=createCanvas(cols*190,Math.ceil(out.length/cols)*270),p=pl.getContext('2d');p.fillStyle='#444';p.fillRect(0,0,pl.width,pl.height);out.forEach((q,i)=>{const c=createCanvas(q.w,q.h),g=c.getContext('2d'),d=g.createImageData(q.w,q.h);d.data.set(q.d);g.putImageData(d,0,0);const k=Math.min(180/q.w,260/q.h);p.drawImage(c,(i%cols)*190+5,((i/cols)|0)*270+5,q.w*k,q.h*k)});fs.writeFileSync('/tmp/pages.jpg',await pl.encode('jpeg',88));console.log(out.length,'pages',off);

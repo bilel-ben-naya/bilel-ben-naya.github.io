@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musée des tâches disparues, pour AXEM IA</title>
+<meta name="description" content="Nous sommes en 2036. Visitez en 3D les tâches que les dirigeants faisaient encore à la main en 2026, et déposez la vôtre derrière une vitre.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2349FF">
+<meta property="og:title" content="Musée des tâches disparues">
+<meta property="og:description" content="Nous sommes en 2036. Il y a dix ans, tout ceci était sur votre bureau.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232349FF'/%3E%3Cpath d='M9 27V15a7 7 0 0 1 14 0v12z' fill='%23FAF6EA'/%3E%3C/svg%3E">
+<link rel="preload" href="polices/fraunces-noir.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dehors">
+<canvas id="scene" aria-hidden="true"></canvas>
+<header>
+  <p class="nom">Musée des tâches <em>disparues</em></p>
+  <div class="outils">
+    <nav aria-label="Plan du musée" id="plan"></nav>
+    <button type="button" id="son" aria-pressed="false" aria-label="Écouter l'audioguide" title="Audioguide">
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6" fill="currentColor"/></svg>
+      <svg class="on" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="salle la" data-nom="Entrée"><div class="hall">
+  <p>Bienvenue au musée. Nous sommes en 2036. Il y a dix ans, tout ceci était sur votre bureau.</p>
+  <h1><span>Tâches</span> <em>disparues.</em></h1>
+  <div>
+    <button type="button" class="bouton" id="avec"><span><span class="long">Visiter </span>avec l'audioguide</span></button>
+    <button type="button" class="bouton creux" data-va="1"><span><span class="long">Visiter </span>sans le son</span></button>
+    <a href="../index.html">Revenir au film</a>
+  </div>
+</div></section>
+
+<section class="salle" data-nom="Amphore au copier-coller"><div class="cartel">
+  <h2>Amphore au copier-coller</h2>
+  <p class="fiche">Céramique à figures bleues, vers 2019. Fouilles d'un service administratif.</p>
+  <p>Des employés y portent la même information d'un logiciel à l'autre. Le motif se répète sur tout le pourtour. C'était le principe.</p>
+  <dl><dt>Cause de la disparition</dt><dd>Les logiciels se parlent. Un humain vérifie.</dd></dl>
+</div></section>
+
+<section class="salle" data-nom="Tableur fossilisé"><div class="cartel">
+  <h2>Tableur fossilisé</h2>
+  <p class="fiche">Excel sur calcaire, 2011. Quatorze onglets.</p>
+  <p>Une seule personne savait s'en servir. Elle est partie à la retraite. L'erreur #REF! est d'origine, la souris aussi.</p>
+  <dl><dt>Cause de la disparition</dt><dd>Toute l'équipe a été formée, sur ses propres dossiers.</dd></dl>
+</div></section>
+
+<section class="salle" data-nom="Le Devis du dimanche soir"><div class="cartel">
+  <h2>Le Devis du dimanche soir</h2>
+  <p class="fiche">Huile sur toile, 2023. École de la table de cuisine.</p>
+  <p>L'homme a promis qu'il en avait pour cinq minutes. On remarquera l'assiette, couverte, à droite. Elle est froide.</p>
+  <dl><dt>Cause de la disparition</dt><dd>L'agent prépare le devis avec ses tarifs. Lui relit, valide, et dîne chaud.</dd></dl>
+</div></section>
+
+<section class="salle" data-nom="Colonne de relances"><div class="cartel">
+  <h2>Colonne de relances</h2>
+  <p class="fiche">Papier, ordre administratif, 2024. Hauteur&nbsp;: un trimestre.</p>
+  <p>Toutes concernent la même facture. On notera la torsion du fût, typique des fins de mois.</p>
+  <dl><dt>Cause de la disparition</dt><dd>L'agent prépare la relance le lendemain de l'échéance. Le dirigeant valide.</dd></dl>
+</div></section>
+
+<section class="salle" data-nom="Boîte mail momifiée"><div class="cartel">
+  <h2>Boîte mail momifiée</h2>
+  <p class="fiche">Lin et pièces jointes, 2026. Très bon état de conservation.</p>
+  <p>4&nbsp;312 messages non lus. Les archéologues ont préféré ne pas l'ouvrir.</p>
+  <dl><dt>Cause de la disparition</dt><dd>Le tri se fait avant votre café. Il reste les messages qui méritent une réponse de vous.</dd></dl>
+</div></section>
+
+<section class="salle" data-nom="Emplacement réservé"><div class="cartel don">
+  <div id="formulaire">
+    <h2>Emplacement réservé</h2>
+    <form id="don">
+      <label for="tache">Quelle tâche voulez-vous voir ici, derrière une vitre&nbsp;?</label>
+      <input id="tache" maxlength="44" autocomplete="off" placeholder="Le reporting du lundi">
+      <label for="maison">Votre entreprise, si vous signez le don</label>
+      <input id="maison" maxlength="40" autocomplete="organization" placeholder="Facultatif">
+      <button class="bouton plein">Exposer ma tâche</button>
+    </form>
+    <p class="petit">Rien n'est envoyé&nbsp;: tout se passe dans votre navigateur.</p>
+  </div>
+  <div id="recu" hidden>
+    <h2 id="c-titre" tabindex="-1"></h2>
+    <p class="fiche" id="c-fiche"></p>
+    <dl><dt>Cause de la disparition</dt><dd id="c-cause"></dd></dl>
+    <div class="suite">
+      <button type="button" class="bouton plein" id="affiche">Repartir avec mon affiche</button>
+      <a class="bouton creux" id="ecrire" href="mailto:contact@axem-ia.fr">En parler à AXEM IA</a>
+      <button type="button" class="bouton" id="refaire">Donner une autre tâche</button>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="bande creme" id="sortie">
+  <h2>Le musée ferme à 18&nbsp;h. <em>Vous aussi.</em></h2>
+  <div class="chapo"><p>La sortie se fait par la boutique, comme dans tous les musées. AXEM IA y vend trois choses, dans cet ordre.</p></div>
+  <div class="trois">
+    <div><h3>Former</h3><p>Vos équipes apprennent sur leurs vrais dossiers. Chacun repart avec ses propres cas traités, pas avec une démonstration.</p></div>
+    <div><h3>Automatiser</h3><p>Relances, comptes rendus, devis, tri des mails&nbsp;: l'IA se branche sur vos outils. L'agent prépare, vous validez.</p></div>
+    <div><h3>Accompagner</h3><p>Du premier échange au suivi, vous parlez aux deux mêmes personnes, Clément et Alexis.</p></div>
+  </div>
+  <div class="appel">
+    <a class="bouton plein" href="https://cal.com/clement-predo-pwh2dk/echange-30min">Réserver une visite guidée</a>
+    <p>Trente minutes, offertes. Venez avec la tâche que vous avez encore faite hier soir.</p>
+  </div>
+</section>
+
+<section class="bande bleu" id="reglement">
+  <h2>Règlement <em>intérieur.</em></h2>
+  <ol class="regles">
+    <li><h3>On expose des tâches, jamais des gens.</h3><p>Le métier reste. C'est la corvée qui part.</p></li>
+    <li><h3>Rien ne sort sans votre accord.</h3><p>L'IA travaille dans vos outils et selon vos règles. L'agent prépare, un humain valide.</p></li>
+    <li><h3>On touche à ses propres dossiers.</h3><p>Le programme est adapté à votre équipe avant la session.</p></li>
+    <li><h3>Le billet peut être pris en charge.</h3><p>AXEM IA est certifié Qualiopi pour ses actions de formation. Votre OPCO peut financer, selon votre branche et avec son accord écrit avant de commencer.</p></li>
+  </ol>
+</section>
+
+<section class="bande creme" id="boutique">
+  <h2>La boutique <em>de l'expo.</em></h2>
+  <div class="chapo"><p>Six affiches au format LinkedIn, une par salle. Une semaine de posts est prête. Touchez-en une pour l'ouvrir en grand.</p></div>
+  <div class="affiches" tabindex="0" aria-label="Affiches de l'exposition"><a href="../affiches/1.jpg" target="_blank"><img src="../affiches/1.jpg" alt="Affiche : Copier. Recommencer." loading="lazy" width="1080" height="1350">Copier. Recommencer.</a>
+<a href="../affiches/2.jpg" target="_blank"><img src="../affiches/2.jpg" alt="Affiche : #REF! d&#x27;origine." loading="lazy" width="1080" height="1350">#REF! d'origine.</a>
+<a href="../affiches/3.jpg" target="_blank"><img src="../affiches/3.jpg" alt="Affiche : Le devis du dimanche soir." loading="lazy" width="1080" height="1350">Le devis du dimanche soir.</a>
+<a href="../affiches/4.jpg" target="_blank"><img src="../affiches/4.jpg" alt="Affiche : Relance n° 14." loading="lazy" width="1080" height="1350">Relance n° 14.</a>
+<a href="../affiches/5.jpg" target="_blank"><img src="../affiches/5.jpg" alt="Affiche : 4 312 non-lus." loading="lazy" width="1080" height="1350">4&nbsp;312 non-lus.</a>
+<a href="../affiches/6.jpg" target="_blank"><img src="../affiches/6.jpg" alt="Affiche : Et la vôtre ?" loading="lazy" width="1080" height="1350">Et la vôtre&nbsp;?</a></div>
+</section>
+
+
+
+<footer><div>
+  <a class="logo" href="https://axem-ia.fr/">axem<sup>IA</sup></a>
+  <p>Musée imaginé par Bilel Ben Naya pour sa candidature à l'alternance Chef de projet IA. Identifiant AXM-20261227-627B. AXEM IA n'a pas commandé ce musée et n'en est pas l'auteur.</p>
+  <p>Réalisé avec Claude Opus 5.6 (code, textes, 3D avec Three.js), le générateur d'images de Canva (le tableau et l'abribus), Real-ESRGAN (agrandissement), Kokoro (voix de l'audioguide). L'ambiance sonore est composée en code. Les personnages et les entreprises sont inventés.</p>
+  <p>Aucun cookie, aucune mesure d'audience, aucune donnée envoyée.</p>
+</div></footer>
+
+<script type="module" src="musee.min.js"></script>
+</body>
+</html>
