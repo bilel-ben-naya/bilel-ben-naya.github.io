@@ -79,6 +79,8 @@ body:not(.attente) #ecran header .logo{opacity:0;pointer-events:none}
 #aide1{color:var(--encre)}
 /* pendant le film, les outils se rangent au-dessus de la barre dessinée ; l'aide se place à côté de la touche */
 body:not(.attente):not(.fin) #ecran header{transform:translateY(-14px)}
+/* fenêtre presque carrée : le plan du film occupe toute la largeur, seuls le son et les pauses restent */
+@media (max-aspect-ratio:7/5){.large.pause1 #passe,.large.pause1 #ecran .lien,.large.pause2 #passe,.large.pause2 #ecran .lien,.large.joue #passe,.large.joue #ecran .lien{visibility:hidden}}
 .large #aide1,.large #aide2{inset:auto auto 5.4vh calc(50% + 15.5vh);max-width:min(290px,28vw);text-align:left}
 .pause1 #aide1,.pause2 #aide2{opacity:1;transition:opacity .6s 2.2s}
 .pause2 #aide2{transition-delay:3s}
